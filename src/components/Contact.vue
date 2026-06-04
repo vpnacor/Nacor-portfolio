@@ -66,31 +66,27 @@
 
 	/*reCAPTCHA Integration*/
 
-    const SITE_KEY = '6LdMNQwtAAAAAISbmhlglcRKJuhKJnBoijWZxVGe';  
+    const SITE_KEY = '6LdMNQwtAAAAAISbmhlglcRKJuhKJnBoijWZxVGe';  // Replace with your site key
     const recaptchaContainer = ref(null);
-  
     const recaptchaWidgetId = ref(null);
-  
     const recaptchaToken = ref('');
-
-
     function onRecaptchaSuccess(token) {
         recaptchaToken.value = token;
     }
 
-
+  
     function onRecaptchaExpired() {
         recaptchaToken.value = '';
     }
 
 
     function renderRecaptcha() {
+
         if (!window.grecaptcha) {
             console.error('reCAPTCHA not loaded');
             return;
         }
 
-       
         recaptchaWidgetId.value = window.grecaptcha.render(recaptchaContainer.value, {
             sitekey: SITE_KEY,
             size: 'normal',
@@ -99,7 +95,6 @@
         });
     }
 
-    
     function resetRecaptcha() {
         if (recaptchaWidgetId.value !== null) {
         	window.grecaptcha.reset(recaptchaWidgetId.value);
@@ -108,18 +103,21 @@
     }
 
     onMounted(() => {
+    
     const interval = setInterval(() => {
         if (window.grecaptcha && window.grecaptcha.render) {
             renderRecaptcha();
-           
+        
             clearInterval(interval);
         }
+ 
     }, 100);
-	onBeforeUnmount(() => {
 
+	onBeforeUnmount(() => {
 	  clearInterval(interval);
 	});
 });  
+
 
 </script>
 
@@ -167,13 +165,14 @@
 
          
           <div class="col-12 mt-4">
-            <button type="submit" class="btn submit-btn mx-auto">Send Message</button>
+            <button type="submit" class="btn submit-btn mx-auto" :disabled="isLoading">{{isLoading ? 'Sending...' : 'Submit'}}</button>
           </div>
-            <!-- Captcha -->
-              <div class="d-flex justify-content-end mt-2">
-                <div ref="recaptchaContainer"></div>
-              </div>
+          
         </div>
+        <!-- reCAPTCHA-->
+            <div class="col-12 col-md-10 d-flex justify-content-start mt-2">
+              <div ref="recaptchaContainer"></div>
+            </div>
       </form>
     </div>
   </div>
