@@ -66,7 +66,7 @@
 
 	/*reCAPTCHA Integration*/
 
-    const SITE_KEY = '';  
+    const SITE_KEY = '6LdMNQwtAAAAAISbmhlglcRKJuhKJnBoijWZxVGe';  
     const recaptchaContainer = ref(null);
   
     const recaptchaWidgetId = ref(null);
